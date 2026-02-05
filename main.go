@@ -1,21 +1,13 @@
 package main
 
 import (
-	"fmt"
 	"log"
 
-	"github.com/labstack/echo/v5"
+	"github.com/moroz/diamond-koala/handlers"
 )
 
-func helloWorld(c *echo.Context) error {
-	fmt.Fprintf(c.Response(), "<h1>Hello world!</h1>")
-	return nil
-}
-
 func main() {
-	r := echo.New()
-
-	r.GET("/", helloWorld)
+	r := handlers.Router()
 
 	log.Fatal(r.Start(":3000"))
 }

@@ -1,2 +1,11 @@
 [tools]
 go = "latest"
+"go:github.com/pressly/goose/v3/cmd/goose" = "latest"
+
+[env]
+PGDATABASE = "diamond_koala_dev"
+DATABASE_URL = "postgres://postgres:postgres@localhost:5432/{{ env.PGDATABASE }}?sslmode=disable"
+GOOSE_DRIVER = "postgres"
+GOOSE_DBSTRING = "{{ env.DATABASE_URL }}"
+GOOSE_MIGRATION_DIR = "db/migrations"
+
